@@ -1,7 +1,7 @@
 import RSSCompression from "./RSS/RSSCompression";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
-import { RouterProvider, createBrowserRouter } from "react-router-dom";
+import { RouterProvider, createHashRouter } from "react-router-dom";
 import RSSDecompression from "./RSS/RSSDecompression";
 import RLECompression from "./RLE/RLECompression";
 import RLEDecompression from "./RLE/RLEDecompression";
@@ -19,7 +19,7 @@ const theme = createTheme({
   },
 });
 
-const router = createBrowserRouter([
+const router = createHashRouter([
   {
     path: "/",
     element: <Home />,
