@@ -71,3 +71,14 @@ jobs:
           path: dist
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  docker:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+      - run: docker build -f Dockerfile.ci -t multimedia .
