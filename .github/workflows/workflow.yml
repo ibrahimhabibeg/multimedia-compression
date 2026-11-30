@@ -75,10 +75,22 @@ jobs:
   docker:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/${{ github.repository }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist
-      - run: docker build -f Dockerfile.ci -t multimedia .
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - run: docker build -f Dockerfile.ci -t $IMAGE:${{ github.sha }} -t $IMAGE:latest .
+      - run: docker push $IMAGE:${{ github.sha }}
+      - run: docker push $IMAGE:latest
