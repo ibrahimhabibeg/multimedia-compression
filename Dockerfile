@@ -2,7 +2,7 @@ FROM node:20-alpine AS builder
 # Add a work directory
 WORKDIR /app
 # Cache and Install dependencies
-RUN npm i -g pnpm
+RUN npm i -g pnpm@9
 COPY package.json .
 COPY pnpm-lock.yaml .
 RUN pnpm i
