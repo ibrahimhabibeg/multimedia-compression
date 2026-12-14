@@ -16,7 +16,7 @@ const Home = () => {
       }}
     >
       <Typography variant={"h3"} textAlign={"center"}>
-        Loseless Compression Algorithms Project
+        Loseless Compression Algorithms Project (Testing)
       </Typography>
       <Card
         onClick={() => navigate("/rss/compression")}
